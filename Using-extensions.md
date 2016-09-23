@@ -15,3 +15,9 @@ func NewIMAPClient(c *imap.Client) *IMAPClient {
 	}
 }
 ```
+
+## Using server extensions
+
+```go
+s.Enable(idle.NewExtension())
+```
