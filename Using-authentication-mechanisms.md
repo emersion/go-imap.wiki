@@ -23,5 +23,5 @@ s.EnableAuth(sasl.Login, func(conn server.Conn) sasl.Server {
 		ctx.User = user
 		return nil
 	})
-}
+})
 ```
