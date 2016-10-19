@@ -2,7 +2,7 @@
 
 By default, only the `PLAIN` mechanism is enabled. You can enable other mechanisms defined here: https://godoc.org/github.com/emersion/go-sasl#Server
 
-For example, to enable the obsolete `LOGIN` mechanism (needed for Outlook):
+For example, to enable the obsolete `LOGIN` mechanism (needed by Outlook):
 
 ```go
 import (
