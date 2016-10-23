@@ -1,3 +1,42 @@
+## Client
+
+You can use `Client.Authenticate` to login using an authentication mechanism. You can choose one of the mechanisms defined here: https://godoc.org/github.com/emersion/go-sasl#Client
+
+For example, to use the `XOAUTH2` mechanism (needed by Gmail):
+
+```go
+import (
+	"github.com/emersion/go-imap"
+	"github.com/emersion/go-imap/client"
+	"github.com/emersion/go-oauthdialog"
+	"github.com/emersion/go-sasl"
+	"golang.org/x/oauth2"
+)
+
+func authenticate(c *client.Client, cfg *oauth2.Config, username string) error {
+	if !c.SupportsAuth(sasl.Xoauth2) {
+		return errors.New("XOAUTH2 not supported by the server")
+	}
+	
+	// Ask for the user to login with his Google account
+	code, err := oauthdialog.Open(cfg)
+	if err != nil {
+		return err
+	}
+
+	// Get a token from the returned code
+	// This token can be saved in a secure store to be reused later
+	token, err := cfg.Exchange(oauth2.NoContext, code)
+	if err != nil {
+		return err
+	}
+
+	// Login to the IMAP server with XOAUTH2
+	saslClient := sasl.NewXoauth2Client(username, token.AccessToken)
+	return c.Authenticate(saslClient)
+}
+```
+
 ## Server
 
 By default, only the `PLAIN` mechanism is enabled. You can enable other mechanisms defined here: https://godoc.org/github.com/emersion/go-sasl#Server
