@@ -14,7 +14,7 @@ import (
 )
 
 func authenticate(c *client.Client, cfg *oauth2.Config, username string) error {
-	if !c.SupportsAuth(sasl.Xoauth2) {
+	if !c.SupportAuth(sasl.Xoauth2) {
 		return errors.New("XOAUTH2 not supported by the server")
 	}
 	
