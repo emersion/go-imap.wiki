@@ -48,24 +48,26 @@ func main() {
 		}
 	}()
 
-	log.Println("Last message:")
 	msg := <-messages
 	r := msg.GetBody("BODY[]")
 	if r == nil {
 		log.Fatal("Server didn't returned message body")
 	}
 
+	// Create a new mail reader
 	mr, err := mail.CreateReader(r)
 	if err != nil {
 		log.Fatal(err)
 	}
 
+	// Print some info about the message
 	header := mr.Header
 	log.Println("Date:", header.Date())
 	log.Println("From:", header.AddressList("From"))
 	log.Println("To:", header.AddressList("To"))
 	log.Println("Subject:", header.Subject())
 
+	// Process each message's part
 	for {
 		p, err := mr.NextPart()
 		if err == io.EOF {
@@ -76,9 +78,11 @@ func main() {
 
 		switch h := p.Header.(type) {
 		case mail.TextHeader:
+			// This is the message's text (can be plain-text or HTML)
 			b, _ := ioutil.ReadAll(p.Body)
 			log.Println("Got text: %v", string(b))
 		case mail.AttachmentHeader:
+			// This is an attachment
 			filename, _ := h.Filename()
 			log.Println("Got attachment: %v", filename)
 		}
