@@ -1,0 +1,87 @@
+You can fetch several message items with `Client.Fetch`:
+* `imap.BodyStructureMsgAttr`: the message's body structure
+* `imap.EnvelopeMsgAttr`: the message's envelope, containing metadat about the sender, recipients, subjects and so on
+* `imap.FlagsMsgAttr`: the message's flags
+* A part of the message's body (see below)
+* [Other fields](https://godoc.org/github.com/emersion/go-imap#BodyMsgAttr)
+
+## Fetching the whole message body
+
+To fetch the whole message body, use `BODY[]`. You can also use the [go-message](https://github.com/emersion/go-message) to parse the body.
+
+```go
+package main
+
+import (
+	"io/ioutil"
+	"log"
+	
+	"github.com/emersion/go-imap"
+	"github.com/emersion/go-imap/client"
+	"github.com/emersion/go-message/mail"
+)
+
+func main() {
+	// Let's assume c is a client
+	var c *client.Client
+
+	// Select INBOX
+	mbox, err := c.Select("INBOX", false)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Get the last message
+	if mbox.Messages == 0 {
+		log.Fatal("No message in mailbox")
+	}
+	seqset := new(imap.SeqSet)
+	seqset.AddRange(mbox.Messages, mbox.Messages)
+
+	// Get the whole message body
+	attrs := []string{"BODY[]"}
+
+	messages := make(chan *imap.Message, 1)
+	go func() {
+		if err := c.Fetch(seqset, attrs, messages); err != nil {
+			log.Fatal(err)
+		}
+	}()
+
+	log.Println("Last message:")
+	msg := <-messages
+	r := msg.GetBody("BODY[]")
+	if r == nil {
+		log.Fatal("Server didn't returned message body")
+	}
+
+	mr, err := mail.CreateReader(r)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	header := mr.Header
+	log.Println("Date:", header.Date())
+	log.Println("From:", header.AddressList("From"))
+	log.Println("To:", header.AddressList("To"))
+	log.Println("Subject:", header.Subject())
+
+	for {
+		p, err := mr.NextPart()
+		if err == io.EOF {
+			break
+		} else if err != nil {
+			log.Fatal(err)
+		}
+
+		switch h := p.Header.(type) {
+		case mail.TextHeader:
+			b, _ := ioutil.ReadAll(p.Body)
+			log.Println("Got text: %v", string(b))
+		case mail.AttachmentHeader:
+			filename, _ := h.Filename()
+			log.Println("Got attachment: %v", filename)
+		}
+	}
+}
+```
