@@ -1,6 +1,6 @@
 You can fetch several message items with `Client.Fetch`:
 * `imap.BodyStructureMsgAttr`: the message's body structure
-* `imap.EnvelopeMsgAttr`: the message's envelope, containing metadat about the sender, recipients, subjects and so on
+* `imap.EnvelopeMsgAttr`: the message's envelope, containing metadata about the sender, recipients, subjects and so on
 * `imap.FlagsMsgAttr`: the message's flags
 * A part of the message's body (see below)
 * [Other fields](https://godoc.org/github.com/emersion/go-imap#BodyMsgAttr)
