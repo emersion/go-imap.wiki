@@ -7,7 +7,7 @@ You can fetch several message items with `Client.Fetch`:
 
 ## Fetching the whole message body
 
-To fetch the whole message body, use `BODY[]`. You can also use the [go-message](https://github.com/emersion/go-message) to parse the body.
+To fetch the whole message body, use `BODY[]`. You can also use the [go-message](https://github.com/emersion/go-message) library to parse the body.
 
 ```go
 package main
