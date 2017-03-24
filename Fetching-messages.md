@@ -13,6 +13,7 @@ To fetch the whole message body, use `BODY[]`. You can also use the [go-message]
 package main
 
 import (
+	"io"
 	"io/ioutil"
 	"log"
 	
@@ -62,10 +63,18 @@ func main() {
 
 	// Print some info about the message
 	header := mr.Header
-	log.Println("Date:", header.Date())
-	log.Println("From:", header.AddressList("From"))
-	log.Println("To:", header.AddressList("To"))
-	log.Println("Subject:", header.Subject())
+	if date, err := header.Date(); err == nil {
+		log.Println("Date:", date)
+	}
+	if from, err := header.AddressList("From"); err == nil {
+		log.Println("From:", from)
+	}
+	if to, err := header.AddressList("To"); err == nil {
+		log.Println("To:", to)
+	}
+	if subject, err := header.Subject(); err == nil {
+		log.Println("Subject:", subject)
+	}
 
 	// Process each message's part
 	for {
