@@ -36,21 +36,26 @@ func main() {
 	if mbox.Messages == 0 {
 		log.Fatal("No message in mailbox")
 	}
-	seqset := new(imap.SeqSet)
-	seqset.AddRange(mbox.Messages, mbox.Messages)
+	seqSet := new(imap.SeqSet)
+	seqSet.AddNum(mbox.Messages)
 
 	// Get the whole message body
-	attrs := []string{"BODY[]"}
+	section := &imap.BodySectionName{}
+	items := []imap.FetchItem{section.FetchItem()}
 
 	messages := make(chan *imap.Message, 1)
 	go func() {
-		if err := c.Fetch(seqset, attrs, messages); err != nil {
+		if err := c.Fetch(seqSet, items, messages); err != nil {
 			log.Fatal(err)
 		}
 	}()
 
 	msg := <-messages
-	r := msg.GetBody("BODY[]")
+	if msg == nil {
+		log.Fatal("Server didn't returned message")
+	}
+
+	r := msg.GetBody(section)
 	if r == nil {
 		log.Fatal("Server didn't returned message body")
 	}
