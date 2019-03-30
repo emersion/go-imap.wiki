@@ -41,7 +41,7 @@ func main() {
 	seqSet.AddNum(mbox.Messages)
 
 	// Get the whole message body
-	section := &imap.BodySectionName{}
+	var section imap.BodySectionName
 	items := []imap.FetchItem{section.FetchItem()}
 
 	messages := make(chan *imap.Message, 1)
@@ -103,4 +103,20 @@ func main() {
 		}
 	}
 }
+```
+
+## Fetching only a part
+
+The part path can be specified via `imap.BodySectionName`:
+
+```go
+var section imap.BodySectionName
+section.Path = []int{1, 2, 3}
+```
+
+## Fetching only the header
+
+```go
+var section imap.BodySectionName
+section.Specifier = imap.HeaderSpecifier
 ```
