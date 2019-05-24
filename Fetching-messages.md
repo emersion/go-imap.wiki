@@ -92,11 +92,11 @@ func main() {
 		}
 
 		switch h := p.Header.(type) {
-		case mail.TextHeader:
+		case *mail.InlineHeader:
 			// This is the message's text (can be plain-text or HTML)
 			b, _ := ioutil.ReadAll(p.Body)
 			log.Println("Got text: %v", string(b))
-		case mail.AttachmentHeader:
+		case *mail.AttachmentHeader:
 			// This is an attachment
 			filename, _ := h.Filename()
 			log.Println("Got attachment: %v", filename)
