@@ -4,7 +4,7 @@ Most client extensions expose a custom client implementing additional functions.
 
 ```go
 type IMAPClient struct {
-	*imap.Client
+	*client.Client
 	*idle.IdleClient
 }
 
