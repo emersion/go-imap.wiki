@@ -3,6 +3,6 @@
 * [Using extensions](Using-extensions)
 * [Charset handling](Charset-handling)
 
-There are examples in the docs: https://godoc.org/github.com/emersion/go-imap/client#pkg-examples
+There are examples in the docs: https://godocs.io/github.com/emersion/go-imap/client#pkg-examples
 
 Feel free to request additional examples!
