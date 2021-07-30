@@ -56,7 +56,7 @@ func main() {
 		log.Fatal("Server didn't returned message")
 	}
 
-	r := msg.GetBody(section)
+	r := msg.GetBody(&section)
 	if r == nil {
 		log.Fatal("Server didn't returned message body")
 	}
