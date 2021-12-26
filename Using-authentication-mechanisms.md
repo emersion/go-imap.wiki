@@ -2,7 +2,7 @@
 
 You can use `Client.Authenticate` to login using an authentication mechanism. You can choose one of the mechanisms defined here: https://godoc.org/github.com/emersion/go-sasl#Client
 
-For example, to use the `XOAUTH2` mechanism (needed by Gmail):
+For example, to use the `OAUTHBEARER` mechanism (needed by Gmail):
 
 ```go
 import (
@@ -32,7 +32,10 @@ func authenticate(c *client.Client, cfg *oauth2.Config, username string) error {
 	}
 
 	// Login to the IMAP server with XOAUTH2
-	saslClient := sasl.NewXoauth2Client(username, token.AccessToken)
+	saslClient := sasl.NewXoauth2Client(&sasl.OAuthBearerOptions{
+	    Username: username,
+	    Token: token,
+	})
 	return c.Authenticate(saslClient)
 }
 ```
