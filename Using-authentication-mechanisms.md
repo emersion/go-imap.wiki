@@ -14,8 +14,8 @@ import (
 )
 
 func authenticate(c *client.Client, cfg *oauth2.Config, username string) error {
-	if !c.SupportAuth(sasl.Xoauth2) {
-		return errors.New("XOAUTH2 not supported by the server")
+	if !c.SupportAuth(sasl.OAuthBearer) {
+		return errors.New("OAUTHBEARER not supported by the server")
 	}
 	
 	// Ask for the user to login with his Google account
@@ -32,7 +32,7 @@ func authenticate(c *client.Client, cfg *oauth2.Config, username string) error {
 	}
 
 	// Login to the IMAP server with XOAUTH2
-	saslClient := sasl.NewXoauth2Client(&sasl.OAuthBearerOptions{
+	saslClient := sasl.NewOAuthBearerClient(&sasl.OAuthBearerOptions{
 	    Username: username,
 	    Token: token,
 	})
